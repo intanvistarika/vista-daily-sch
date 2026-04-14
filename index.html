@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Harianku 🌸</title>
+    <!-- Menggunakan font Quicksand yang bulat dan estetik -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon-ikon cantik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Variabel Warna Soft Pastel */
+        :root {
+            --bg-color: #fdfbfb;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 8px 32px 0 rgba(136, 144, 194, 0.15);
+            --text-main: #5a5a5a;
+            --text-muted: #9e9e9e;
+            
+            /* Warna Kategori */
+            --cat-hobi: #b5ead7;      /* Mint */
+            --cat-rutinitas: #ffdac1; /* Peach */
+            --cat-kerja: #c7ceea;     /* Lavender */
+            --cat-belajar: #fff1e6;   /* Soft Creme */
+            
+            --primary: #ffb7b2;       /* Soft Pink */
+            --primary-hover: #ff9a93;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Latar belakang bentuk abstrak estetik (Blobs) */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: #ffc3a0;
+            top: -50px;
+            left: -50px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: #a1c4fd;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 250px;
+            height: 250px;
+            background: #fbc2eb;
+            top: 40%;
+            left: 60%;
+            animation-delay: -2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        /* Container Utama dengan efek Glassmorphism */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        /* Header / Sapaan */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4a4a4a;
+            margin-bottom: 5px;
+        }
+
+        .date-display {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Form Tambah Jadwal */
+        .add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px dashed rgba(181, 181, 181, 0.3);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"], input[type="time"], select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="time"]:focus, select:focus {
+            box-shadow: 0 0 0 2px var(--primary);
+            background: #fff;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 183, 178, 0.4);
+        }
+
+        .add-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 183, 178, 0.6);
+        }
+
+        /* Daftar Jadwal */
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            animation: slideIn 0.4s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .task-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        /* Indikator Warna Kategori di sisi kiri */
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--category-color, #ccc);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-grow: 1;
+        }
+
+        /* Kustom Checkbox Estetik */
+        .custom-checkbox {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .custom-checkbox:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .custom-checkbox:checked::after {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            color: white;
+            font-size: 12px;
+            position: absolute;
+        }
+
+        .task-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .task-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .task-time-cat {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .cat-badge {
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .completed .task-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff8a80;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+            opacity: 0.6;
+        }
+
+        .task-item:hover .delete-btn {
+            opacity: 1;
+        }
+
+        .delete-btn:hover {
+            background: #ffebee;
+            color: #e53935;
+            transform: scale(1.1);
+        }
+
+        /* Pesan Kosong */
+        .empty-state {
+            text-align: center;
+            padding: 30px 10px;
+            color: var(--text-muted);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #e0e0e0;
+            margin-bottom: 15px;
+        }
+
+        /* Responsif */
+        @media (max-width: 480px) {
+            .app-container {
+                margin-top: 20px;
+                padding: 20px;
+                border-radius: 20px;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Estetik -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="greeting" id="greetingMessage">Selamat Pagi! ☀️</h1>
+            <p class="date-display" id="currentDate">Senin, 1 Januari 2024</p>
+        </header>
+
+        <!-- Form Tambah -->
+        <form class="add-form" id="taskForm">
+            <input type="text" id="taskTitle" placeholder="Apa rencanamu hari ini? ✨" required autocomplete="off">
+            <div class="input-group">
+                <input type="time" id="taskTime" required>
+                <select id="taskCategory" required>
+                    <option value="" disabled selected>Pilih Kategori</option>
+                    <option value="hobi">🎨 Hobi</option>
+                    <option value="rutinitas">☕ Rutinitas</option>
+                    <option value="kerja">💼 Kerja</option>
+                    <option value="belajar">📚 Belajar</option>
+                </select>
+            </div>
+            <button type="submit" class="add-btn">
+                <i class="fa-solid fa-plus"></i> Tambah Jadwal
+            </button>
+        </form>
+
+        <!-- List Jadwal -->
+        <div id="taskListContainer">
+            <ul class="task-list" id="taskList">
+                <!-- Data akan dimasukkan oleh JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const taskForm = document.getElementById('taskForm');
+        const taskTitle = document.getElementById('taskTitle');
+        const taskTime = document.getElementById('taskTime');
+        const taskCategory = document.getElementById('taskCategory');
+        const taskList = document.getElementById('taskList');
+        const greetingMessage = document.getElementById('greetingMessage');
+        const currentDate = document.getElementById('currentDate');
+
+        // State / Penyimpanan Data
+        let tasks = JSON.parse(localStorage.getItem('aesthetic_tasks')) || [];
+
+        // Konfigurasi Warna Kategori
+        const categoryColors = {
+            hobi: 'var(--cat-hobi)',
+            rutinitas: 'var(--cat-rutinitas)',
+            kerja: 'var(--cat-kerja)',
+            belajar: 'var(--cat-belajar)'
+        };
+
+        const categoryNames = {
+            hobi: 'Hobi',
+            rutinitas: 'Rutinitas',
+            kerja: 'Kerja',
+            belajar: 'Belajar'
+        };
+
+        // Inisialisasi Aplikasi
+        function initApp() {
+            setGreetingAndDate();
+            renderTasks();
+            
+            // Update jam setiap menit
+            setInterval(setGreetingAndDate, 60000);
+        }
+
+        // Atur Sapaan & Tanggal
+        function setGreetingAndDate() {
+            const now = new Date();
+            const hour = now.getHours();
+            let greeting = 'Selamat Malam! 🌙';
+
+            if (hour >= 5 && hour < 12) {
+                greeting = 'Selamat Pagi! ☀️';
+            } else if (hour >= 12 && hour < 15) {
+                greeting = 'Selamat Siang! 🌤️';
+            } else if (hour >= 15 && hour < 18) {
+                greeting = 'Selamat Sore! 🌅';
+            }
+
+            greetingMessage.textContent = greeting;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            currentDate.textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Render Data ke Layar
+        function renderTasks() {
+            taskList.innerHTML = '';
+
+            // Tampilkan pesan kosong jika tidak ada tugas
+            if (tasks.length === 0) {
+                taskList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <p>Belum ada jadwal. Yuk tambahkan rencanamu!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Urutkan jadwal berdasarkan waktu
+            const sortedTasks = [...tasks].sort((a, b) => a.time.localeCompare(b.time));
+
+            sortedTasks.forEach(task => {
+                const li = document.createElement('li');
+                li.className = `task-item ${task.completed ? 'completed' : ''}`;
+                li.style.setProperty('--category-color', categoryColors[task.category]);
+
+                li.innerHTML = `
+                    <div class="task-content">
+                        <input type="checkbox" class="custom-checkbox" 
+                               ${task.completed ? 'checked' : ''} 
+                               onchange="toggleTask(${task.id})">
+                        <div class="task-details">
+                            <span class="task-title">${task.title}</span>
+                            <div class="task-time-cat">
+                                <span><i class="fa-regular fa-clock"></i> ${task.time}</span>
+                                <span class="cat-badge" style="background-color: ${categoryColors[task.category]}; color: #5a5a5a;">
+                                    ${categoryNames[task.category]}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteTask(${task.id})">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `;
+                taskList.appendChild(li);
+            });
+        }
+
+        // Tambah Jadwal Baru
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const newTask = {
+                id: Date.now(),
+                title: taskTitle.value.trim(),
+                time: taskTime.value,
+                category: taskCategory.value,
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveData();
+            renderTasks();
+
+            // Reset form
+            taskTitle.value = '';
+            taskTime.value = '';
+            taskCategory.value = '';
+            taskTitle.focus();
+        });
+
+        // Toggle Status Selesai
+        window.toggleTask = function(id) {
+            tasks = tasks.map(task => 
+                task.id === id ? { ...task, completed: !task.completed } : task
+            );
+            saveData();
+            renderTasks();
+        };
+
+        // Hapus Jadwal
+        window.deleteTask = function(id) {
+            const confirmDelete = confirm("Apakah kamu yakin ingin menghapus jadwal ini? 🤔");
+            if(confirmDelete) {
+                tasks = tasks.filter(task => task.id !== id);
+                saveData();
+                renderTasks();
+            }
+        };
+
+        // Simpan Data ke Local Storage
+        function saveData() {
+            localStorage.setItem('aesthetic_tasks', JSON.stringify(tasks));
+        }
+
+        // Jalankan aplikasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+</body>
+</html>
